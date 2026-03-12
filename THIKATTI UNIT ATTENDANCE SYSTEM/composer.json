@@ -1,0 +1,22 @@
+{
+  "name": "thikatti-attendance-system",
+  "description": "Unit Attendance Management System for Thika Technical Training Institute",
+  "version": "2.0.0",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-pdo": "*",
+    "ext-json": "*",
+    "dompdf/dompdf": "^2.0"
+  },
+  "config": {
+    "platform": {
+      "php": "8.0"
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "echo 'Installation complete. Make sure to set up your .env file.'"
+    ]
+  }
+}

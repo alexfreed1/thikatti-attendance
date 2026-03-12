@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: thikatti-attendance
+    env: php
+    region: oregon
+    plan: starter
+    branch: main
+    rootDir: .
+    buildCommand: "composer install --no-dev --optimize-autoloader"
+    startCommand: "php -S 0.0.0.0:$PORT -t ./"
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: SUPABASE_DB_SSL
+        sync: false
+      - key: APP_ENV
+        sync: false
+      - key: SESSION_SECURE
+        sync: false
+    disk:
+      name: sessions
+      mountPath: /opt/render/project/sessions
+      sizeGB: 1
+    domains:
+      - thikatti-attendance.onrender.com
